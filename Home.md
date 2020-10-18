@@ -7,4 +7,5 @@ Welcome to the atomicDEX-Desktop wiki!
   - [How to build?](Build-Instructions)
 - Architecture
   - [Back-end](Back-end-Architecture)
+     - [Foo]
   - [Front-end](Front-end-Architecture)  
