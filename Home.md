@@ -1,4 +1,4 @@
 Welcome to the atomicDEX-Desktop wiki!
 
-[Build](Build-Instructions)
-
+##### Table of Contents  
+[Build](Build-Instructions)  
