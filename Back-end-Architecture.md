@@ -1,5 +1,7 @@
 # Visual Architecture
 
+<a href="https://ibb.co/MRFPS6s"><img src="https://i.ibb.co/nDxQmCb/Back-end-Architecture.png" alt="Back-end-Architecture" border="0"></a>
+
 # Code Architecture
 
 The application is composed of different modules for the source code, each module is distributed in its own folder.
