@@ -58,7 +58,7 @@ This folder has many components in it. These are mostly the reusable components,
 
 ## Dashboard Folder
 
-This folder has the components which are used in all pages. For example, `NotificationsModal`, which is a popup, can be opened at any page, from the sidebar. Currently, inside the app, first page tab is called `Dashboard`, which is confusing because it got renamed from `Portfolio`. However the file for that page is `Portfolio.qml`. The code-base `Dashboard` encapsulates all the pages: `Portfolio`, `Wallet`, `Exchange`, etc. 
+This folder has the components which are used in all pages. For example, `NotificationsModal`, which is a popup, can be opened at any page, from the sidebar. Currently, inside the app, first page tab is called `Dashboard`, which is confusing because it got renamed from `Portfolio`. So the file for that page is `Portfolio.qml`. The code-base `Dashboard` encapsulates all the pages: `Portfolio`, `Wallet`, `Exchange`, etc. 
 
 
 ## Exchange Folder
