@@ -13,6 +13,7 @@ Take a request **const price_converter_request& request** and return a asynchron
 ### Usage
 
 ```cpp
+ const price_converter_request request{.base_currency_id = "BTC", .quote_currency_id = "USD"};
  async_price_converter(request)
             .then([](web::http::http_response resp) {
                  //! Handle Answer here
