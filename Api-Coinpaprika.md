@@ -33,7 +33,7 @@ Take a request **const ticker_infos_request& request** and return a asynchronous
 ### Usage
 
 ```cpp
-auto answer_functor = [](web::http::http_response resp) { //! Handle answer here };
+auto answer_functor = [](web::http::http_response resp) { /* Handle answer here */ };
 const ticker_infos_request request{.ticker_currency_id = "btc-bitcoin", .ticker_quotes = {"USD", "EUR", "BTC"}}; 
 async_ticker_info(request).then(answer_functor).then(&handle_exception_pplx_task);
 ```
