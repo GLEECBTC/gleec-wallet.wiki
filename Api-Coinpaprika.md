@@ -8,7 +8,7 @@
 pplx::task<web::http::http_response> async_price_converter(const price_converter_request& request);
 ```
 
-Take a request **const price_converter_request& request** and return a asynchronous task with an **web::http::http_response**
+Take a request **const price_converter_request& request** and return a asynchronous task.
 
 ### Usage
 
