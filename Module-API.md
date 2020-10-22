@@ -1,4 +1,4 @@
-The API module contains 3 different APIs:
+The API module contains 3 different APIs implementation:
 
 - MM2 (Allows to interact with the binary mm2)
 - Coinpaprika (Allow to interact with the [Coinpaprika API](https://api.coinpaprika.com/))
