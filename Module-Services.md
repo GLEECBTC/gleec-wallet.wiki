@@ -3,6 +3,7 @@
 Every service is an ECS system: they are refreshed every frame. Therefore it can be used to continually fetch data or process logic. Moreover, services can provide a set of utilities in order to help the developer.
 
 # Functional scheme
+![](https://i.ibb.co/g79kTyY/Module-Services.png)
 
 # List of current services
 
