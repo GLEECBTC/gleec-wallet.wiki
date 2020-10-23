@@ -8,7 +8,7 @@ This service checks if your internet connection is still valid. If not it notifi
 
 # API
 
-## internet_reacheable (frontend)
+# internet_reacheable (frontend)
 
 ### Signature
 ```cpp
@@ -27,7 +27,7 @@ Rectangle {
 ```
 
 
-## retry (backend and frontend)
+# retry (backend and frontend)
 
 ### Signature
 ```cpp
