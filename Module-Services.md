@@ -1,4 +1,4 @@
-# Definition
+# What is a service ?
 
 Every service is an ECS system: they are refreshed every frame. Therefore it can be used to continually fetch data or process logic. Moreover, services can provide a set of utilities in order to help the developer.
 
