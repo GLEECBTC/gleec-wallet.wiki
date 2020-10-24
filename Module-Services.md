@@ -15,5 +15,5 @@ Every service is an ECS system: they are refreshed every frame. Therefore it can
 | ohlc.provider | Updates OHLC status |
 | global.provider | Fetches coins prices by using band.provider or coinpaprika.provider services |
 | [band.provider](Service-band.provider) | Uses Band protocol to fetch coin prices in fiat (not available for every coin) |
-| [coinpaprika.provider](Service-coinpaprika.provider.hpp) | Uses coinpaprika to fetch coin prices in fiat |
+| [coinpaprika.provider](Service-coinpaprika.provider) | Uses coinpaprika to fetch coin prices in fiat |
 | update.checker.service | Refreshes GUI |
