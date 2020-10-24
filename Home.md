@@ -9,4 +9,7 @@ Welcome to the atomicDEX-Desktop wiki!
   - [Back-end](Back-end-Architecture)
   - [Front-end](Front-end-Architecture)  
   - [Services](Module-Services)
+    - [ip.checker.service](Service-ip.checker.service)
     - [internet.checker.service](Service-internet.checker.service)
+    - [coinpaprika.provider](Service-coinpaprika.provider)
+    - [band.provider](Service-band.provider)
