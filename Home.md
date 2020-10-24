@@ -8,3 +8,5 @@ Welcome to the atomicDEX-Desktop wiki!
 - Architecture & Modules Documentation
   - [Back-end](Back-end-Architecture)
   - [Front-end](Front-end-Architecture)  
+- [Services]()
+  - [internet.check.service]()
