@@ -13,3 +13,7 @@ Welcome to the atomicDEX-Desktop wiki!
     - [internet.checker.service](Service-internet.checker.service)
     - [coinpaprika.provider](Service-coinpaprika.provider)
     - [band.provider](Service-band.provider)
+    - [update.checker.service](Service-update.checker)
+    - [global.provider](Service-global.provider)
+    - [ohlc.provider](Service-ohlc.provider)
+    - [mm2.service](Service-mm2.service)
