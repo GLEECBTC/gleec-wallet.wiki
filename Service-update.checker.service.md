@@ -30,7 +30,7 @@ status: std::string
 # update_status (frontend)
 
 ### Description
-Corresponds to the JSON object returned by [get_update_status()](#get_update_status) function
+Corresponds to the JSON object returned by [get_update_status](#get_update_status) function
 
 ### Example
 ```qml
