@@ -16,8 +16,15 @@ This services checks if a new version of the API is available. If yes, it will t
 ```
 
 ### Description
-Returns a JSON object with the following structure:
+Makes an HTTP request to the API endpoint to get version data.
+
+If request succeeded, returns a JSON object with the following structure:
 ```cpp
 rpc_code: unsigned short
 current_version: char*
+update_needed: bool
+```
+In case of failure, returns a JSON object with the following structure:
+```cpp
+status: std::string
 ```
