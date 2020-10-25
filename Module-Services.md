@@ -16,4 +16,4 @@ Every service is an ECS system: they are refreshed every frame. Therefore it can
 | [global.provider](Service-global.provider) | Fetches coins prices by using band.provider or coinpaprika.provider services |
 | [band.provider](Service-band.provider) | Uses Band protocol to fetch coin prices in fiat (not available for every coin) |
 | [coinpaprika.provider](Service-coinpaprika.provider) | Uses coinpaprika to fetch coin prices in fiat |
-| [update.checker.service](Service-update.checker.service) | Checks if a new version of the API is available |
+| [update.checker.service](Service-update.checker.service) | Checks if a new version of the Atomicdex API is available |
