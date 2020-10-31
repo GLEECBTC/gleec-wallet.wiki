@@ -41,3 +41,17 @@ std::string wallet_address // Address of the chosen test coin wallet
 std::string message; // The message returned by the claim request.
 std::string status;  // The status returned by the claim request.
 ```
+
+### Examples
+
+## Claim faucet and get request result
+```cpp
+faucet::api::claim_request claim_request {.coin_name      = coin_info.ticker,
+                                          .wallet_address = mm2_system.address(ticker, ec)};
+faucet::api::claim(claim_request)
+    .then([this](web::http::http_response resp) {
+        auto claim_result = faucet::api::get_claim_result(resp);
+        
+        spdlog::info("Faucet result is: \"{}\"", claim_result.message);
+    });
+```
