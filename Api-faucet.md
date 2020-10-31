@@ -11,7 +11,7 @@ claim(const claim_request& claim_request);
 
 ### Description
 
-Requests the faucet API to get test coins like RICK or MORTY. A task containing a `http_response` is returned. It takes a [claim_request_structure](#claim_request) as first parameter.
+Requests the faucet API to get test coins like RICK or MORTY. A task containing a `http_response` is returned. It takes a [claim_request structure](#claim_request) as first parameter.
 
 ## get_claim_result
 
