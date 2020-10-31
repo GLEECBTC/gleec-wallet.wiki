@@ -42,7 +42,7 @@ std::string message; // The message returned by the claim request.
 std::string status;  // The status returned by the claim request.
 ```
 
-### Examples
+# Examples
 
 ## Claim faucet and get request result
 ```cpp
