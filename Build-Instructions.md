@@ -11,8 +11,6 @@
 
 ### Install QT
 
-PS: This step is obsolete if you want to use [conan](https://conan.io/)
-
 Follow the [QT installation (5.15) instructions](https://www.qt.io/download).
 
 #### Install Windows requirements
