@@ -32,6 +32,10 @@ scoop install git --global
 
 e.g.: `$Env:QT_INSTALL_CMAKE_PATH = "C:\Qt\5.15.0\msvc2019_64"`
 
+Persistent:
+`[Environment]::SetEnvironmentVariable
+     ("QT_INSTALL_CMAKE_PATH", "C:\Qt\5.15.0\msvc2019_64", [System.EnvironmentVariableTarget]::Machine)`
+
 ### Install macOS requirements
 
 Ensure you have [brew](https://brew.sh) and the macOS [command line tools](https://developer.apple.com/downloads) installed.
