@@ -155,6 +155,7 @@ In your command line, from within the `ci_tools_atomic_dex`, run:
 
 ```bash
 nimble build
+./ci_tools_atomic_dex --install_dependencies
 cd ..
 mkdir build
 cd build
