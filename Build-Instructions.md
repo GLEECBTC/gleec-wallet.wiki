@@ -158,6 +158,7 @@ cd ..
 mkdir build
 cd build
 cmake ../
+cmake --build . --config Release --target atomicdex-desktop
 ```
 
 ## Bundle AtomicDEX Desktop (With the CI tools)
