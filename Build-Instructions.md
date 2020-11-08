@@ -3,9 +3,9 @@
 ### Prerequisites
 
 - Visual Studio 2019 (Windows) with [Desktop development with C++](https://docs.microsoft.com/en-gb/cpp/build/vscpp-step-0-installation?view=vs-2019).
-- Clang C++ 17 compiler (clang-8 minimum)
+- Clang C++ 17 compiler (clang-10 minimum)
     - on macOS Catalina, Apple Clang 12.0 is picked by default 
-- CMake 3.14 minimum (https://cmake.org/download/)
+- CMake 3.15 minimum (https://cmake.org/download/)
 
 ## Install Requirements
 
