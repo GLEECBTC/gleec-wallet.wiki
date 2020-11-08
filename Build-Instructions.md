@@ -56,8 +56,6 @@ cd libwally-core
 sudo make -j2 install
 ```
 
-PS: The end of step is obsolete if you want to use [conan](https://conan.io/)
-
 Add the following environment variables to your `~/.bashrc` or `~/.zshrc` profile:
  * `QT_INSTALL_CMAKE_PATH` equal to the CMake QT path
  * `QT_ROOT` equal to the QT root installation folder
