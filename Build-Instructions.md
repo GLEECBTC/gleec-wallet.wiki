@@ -144,6 +144,7 @@ cd ..
 mkdir build
 cd build
 cmake ../ #add -GNinja if you are on windows
+cmake --build . --config Release --target atomicdex-desktop
 ```
 
 ### macOS & Linux
