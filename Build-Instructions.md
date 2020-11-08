@@ -61,17 +61,6 @@ sudo make -j2 install
 
 PS: The end of step is obsolete if you want to use [conan](https://conan.io/)
 
-Installing curl:
-
-```bash
-git clone https://github.com/curl/curl.git
-cd curl
-git checkout curl-7_70_0
-./buildconf
-./configure --disable-shared --enable-static --without-libidn2 -without-ssl --disable-ldap --with-darwinssl
-make install
-```
-
 Add the following environment variables to your `~/.bashrc` or `~/.zshrc` profile:
  * `QT_INSTALL_CMAKE_PATH` equal to the CMake QT path
  * `QT_ROOT` equal to the QT root installation folder
@@ -114,8 +103,6 @@ cd libwally-core
 sudo make -j2 install
 ```
 
-PS: The end of step is obsolete if you want to use [conan](https://conan.io/)
-
 Add the following environment variables to your `~/.bashrc` or `~/.zshrc` profiles:
  * `QT_INSTALL_CMAKE_PATH` equal to the CMake QT path
  * `QT_ROOT` equal to the QT root installation folder
@@ -157,8 +144,11 @@ In your x64 Visual Studio command prompt, from within the `ci_tools_atomic_dex` 
 
 ```bash
 nimble build
-./ci_tools_atomic_dex.exe build release
-./ci_tools_atomic_dex.exe build debug
+./ci_tools_atomic_dex.exe --install_dependencies
+cd ..
+mkdir build
+cd build
+cmake ../ #add -GNinja if you are on windows
 ```
 
 ### macOS & Linux
@@ -167,8 +157,10 @@ In your command line, from within the `ci_tools_atomic_dex`, run:
 
 ```bash
 nimble build
-./ci_tools_atomic_dex build debug
-./ci_tools_atomic_dex build release
+cd ..
+mkdir build
+cd build
+cmake ../
 ```
 
 ## Bundle AtomicDEX Desktop (With the CI tools)
@@ -193,43 +185,4 @@ In your command line, from within the `ci_tools_atomic_dex`, run:
 nimble build
 ./ci_tools_atomic_dex bundle release
 ./ci_tools_atomic_dex bundle debug
-```
-
-## Build + Bundle AtomicDEX Desktop (With CMake + Conan)
-
-Please clone without submodules initialization: `git clone https://github.com/KomodoPlatform/atomicDEX-Desktop.git`
-
-In your command line, from within the `atomicDEX-Desktop`, run:
-
-```bash
-pip install conan
-mkdir build
-cd build
-
-# On Linux
-export CXX=clang++-10
-export CC=clang-10
-
-conan remote add bincrafters https://api.bintray.com/conan/bincrafters/public-conan
-
-# Here you can replace by another profile depending on your plaftorm or use a default one
-conan install --profile ../conan_profiles/osx_clang_release --build=missing ../
-
-## On Linux/OSX
-cmake  -DCMAKE_BUILD_TYPE=Release ../
-
-## On Windows
-cmake -GNinja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_C_COMPILER=clang ../
-
-## If you want to build (OSX/Linux)
-make
-
-## If you want to bundle (OSX/Linux)
-make install
-
-## If you want to build (Windows)
-ninja
-
-## If you want to bundle (Windows)
-ninja install
 ```
