@@ -119,7 +119,7 @@ cd -
 
 ## Build AtomicDEX Desktop (With the CI Tools)
 
-Please clone with submodules initialization: `git clone --recurse-submodules --remote-submodules https://github.com/KomodoPlatform/atomicDEX-Desktop.git`
+Please clone with submodules initialization: `git clone --recurse-submodules https://github.com/KomodoPlatform/atomicDEX-Desktop.git`
 
 Install vcpkg from within the `ci_tools_atomic_dex` folder:
 
