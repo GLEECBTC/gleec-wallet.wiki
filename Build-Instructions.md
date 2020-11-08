@@ -44,7 +44,6 @@ Installing OSX SDK's (optional if you want to build for older systems):
 
 ```bash
 git clone https://github.com/phracker/MacOSX-SDKs.git ~/MacOSX-SDKs
-export CPPFLAGS="-isysroot $HOME/MacOSX-SDKs/MacOSX10.13.sdk/"
 ```
 
 Installing wally:
