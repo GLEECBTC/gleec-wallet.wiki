@@ -30,11 +30,11 @@ scoop install git --global
 
 - Next, add a `QT_INSTALL_CMAKE_PATH` environment variable pointing to the msvc_2019x64 location
 
-e.g.: `$Env:QT_INSTALL_CMAKE_PATH = "C:\Qt\5.15.0\msvc2019_64\lib\cmake"`
+e.g.: `$Env:QT_INSTALL_CMAKE_PATH = "C:\Qt\5.15.0\msvc2019_64"`
 
 Persistent:
 `[Environment]::SetEnvironmentVariable
-     ("QT_INSTALL_CMAKE_PATH", "C:\Qt\5.15.0\msvc2019_64\lib\cmake", [System.EnvironmentVariableTarget]::Machine)`
+     ("QT_INSTALL_CMAKE_PATH", "C:\Qt\5.15.0\msvc2019_64", [System.EnvironmentVariableTarget]::Machine)`
 
 ### Install macOS requirements
 
