@@ -34,7 +34,7 @@ e.g.: `$Env:QT_INSTALL_CMAKE_PATH = "C:\Qt\5.15.0\msvc2019_64\lib\cmake"`
 
 Persistent:
 `[Environment]::SetEnvironmentVariable
-     ("QT_INSTALL_CMAKE_PATH", "C:\Qt\5.15.0\msvc2019_64", [System.EnvironmentVariableTarget]::Machine)`
+     ("QT_INSTALL_CMAKE_PATH", "C:\Qt\5.15.0\msvc2019_64\lib\cmake", [System.EnvironmentVariableTarget]::Machine)`
 
 ### Install macOS requirements
 
