@@ -136,7 +136,8 @@ cd vcpkg-repo
 ./bootstrap-vcpkg.sh
 ```
 
-Install vcpkg deps (replace AtomicDEX path, e.g. /home/username/AtmoicDEX-Desktop) 
+Install vcpkg deps (replace AtomicDEX path, e.g. /home/username/atomicDEX-Desktop) 
+
 `./vcpkg install --recurse @../../.github/workflows/osx_response_file.txt --overlay-ports=<PATH TO ATOMICDEX FOLDER>/ci_tools_atomic_dex/vcpkg-custom-ports/ports
 `
 ### Windows
