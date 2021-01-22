@@ -134,9 +134,11 @@ cd vcpkg-repo
 .\bootstrap-vcpkg.bat
 # Linux / OSX
 ./bootstrap-vcpkg.sh
-cd -
 ```
 
+Install vcpkg deps (replace AtomicDEX path, e.g. /home/username/AtmoicDEX-Desktop) 
+`./vcpkg install --recurse @../../.github/workflows/osx_response_file.txt --overlay-ports=<PATH TO ATOMICDEX FOLDER>/ci_tools_atomic_dex/vcpkg-custom-ports/ports
+`
 ### Windows
 
 In your x64 Visual Studio command prompt, from within the `ci_tools_atomic_dex` folder, type:
