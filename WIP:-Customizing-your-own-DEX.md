@@ -2,8 +2,6 @@ It is possible to customize your DEX application. By customizing we mean changin
 
 ## Changing names
 
-Here is the set of values that can be changed:
-
 ### With environment
 
 It's possible to configure names by setting few environment variables. Here is the variables set:
