@@ -13,7 +13,7 @@ It's possible to configure names by setting few environment variables. Here is t
 
 ### With CMake
 
-It's also possible to configure names by modifying project.metadata.cmake in cmake folder. [Go check it out.](https://github.com/KomodoPlatform/atomicDEX-Desktop/blob/dev/cmake/project.metadata.cmake#L2)
+It's also possible to configure names by modifying `project.metadata.cmake` in `cmake` folder. [Go check it out.](https://github.com/KomodoPlatform/atomicDEX-Desktop/blob/dev/cmake/project.metadata.cmake#L2)
 
 ## Changing application icon
 
