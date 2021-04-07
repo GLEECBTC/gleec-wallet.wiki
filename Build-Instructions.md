@@ -3,9 +3,9 @@
 ### Prerequisites
 
 - Visual Studio 2019 (Windows) with [Desktop development with C++](https://docs.microsoft.com/en-gb/cpp/build/vscpp-step-0-installation?view=vs-2019).
-- Clang C++ 17 compiler (clang-10 minimum)
-    - on macOS Catalina, Apple Clang 12.0 is picked by default 
-- CMake 3.15 minimum (https://cmake.org/download/)
+- Clang C++ 17 compiler (clang-12 minimum)
+    - on macOS Catalina/BigSur, Apple Clang 12.0 is picked by default 
+- CMake 3.18 minimum (https://cmake.org/download/)
 
 ## Install Requirements
 
@@ -27,7 +27,7 @@ python3 -m aqt install -O $HOME/Qt 5.15.2 linux desktop -b https://qt-mirror.dan
 
 ### Install Qt MacOS
 
-```
+```bash
 # Could also be pip3 depending of your python installation
 pip install aqtinstall
 python3 -m aqt install -O $HOME/Qt 5.15.2 mac desktop -b https://qt-mirror.dannhauer.de/ -m qtcharts qtwidgets debug_info qtwebview qtwebengine
