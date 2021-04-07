@@ -190,6 +190,21 @@ cmake --build . --config Release --target atomicdex-desktop
 
 ## Bundle AtomicDEX desktop
 
+### OSX Requirements
+
+```
+export PATH=$HOME/Qt/5.15.2/clang_64/bin:$PATH
+
+## Need to be your Developer ID Application if you want to fork/rebundle the app on OSX
+export MAC_SIGN_IDENTITY="Developer ID Application: Satoshi Nakamoto (923YHAAKNY)"
+
+## This is app deployment password that can be generate in your apple account profile
+export APPLE_ATOMICDEX_PASSWORD="foo-bar-foo-bar"
+
+## This is your apple id email
+export APPLE_ID="satoshinakamoto@bitcoin.com"
+```
+
 ```
 mkdir build
 cd build
