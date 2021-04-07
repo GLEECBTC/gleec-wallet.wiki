@@ -198,6 +198,7 @@ On MacOS some extra variables in the environment are required to be able to bund
 export PATH=$HOME/Qt/5.15.2/clang_64/bin:$PATH
 
 ## Need to be your Developer ID Application if you want to fork/rebundle the app on OSX
+## This also assume your certificates is already in your MacOS Keystore
 export MAC_SIGN_IDENTITY="Developer ID Application: Satoshi Nakamoto (923YHAAKNY)"
 
 ## This is app deployment password that can be generate in your apple account profile
