@@ -42,7 +42,7 @@ Set-ExecutionPolicy RemoteSigned -scope CurrentUser
 Invoke-Expression (New-Object System.Net.WebClient).DownloadString('https://get.scoop.sh')
 scoop install llvm --global
 scoop install ninja --global
-scoop install cmake@3.18.4 --global
+scoop install cmake --global
 scoop install git --global
 scoop install 7zip  --global
 ```
