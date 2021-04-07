@@ -187,3 +187,12 @@ cd build
 cmake -DCMAKE_BUILD_TYPE=Release ../ # add -GNinja if you are on windows
 cmake --build . --config Release --target atomicdex-desktop
 ```
+
+## Bundle AtomicDEX desktop
+
+```
+mkdir build
+cd build
+cmake -DCMAKE_BUILD_TYPE=Release -GNinja ../
+ninja install
+```
