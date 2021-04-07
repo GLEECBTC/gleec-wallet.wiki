@@ -192,7 +192,9 @@ cmake --build . --config Release --target atomicdex-desktop
 
 ### OSX Requirements
 
-```
+On MacOS some extra variables in the environment are required to be able to bundle and sign the app:
+
+```bash
 export PATH=$HOME/Qt/5.15.2/clang_64/bin:$PATH
 
 ## Need to be your Developer ID Application if you want to fork/rebundle the app on OSX
