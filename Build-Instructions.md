@@ -62,15 +62,15 @@ We advice to set it permanently through the environment variable manager on wind
 Ensure you have [brew](https://brew.sh) and the macOS [command line tools](https://developer.apple.com/downloads) installed.
 
 ```bash
-brew installautoconf \
-            automake \
-            libtool \
-            pkgconfig \
-            wget \
-            ninja \
-            gnu-sed \
-            coreutils \
-            gnu-getopt
+brew install autoconf \
+             automake \
+             libtool \
+             pkgconfig \
+             wget \
+             ninja \
+             gnu-sed \
+             coreutils \
+             gnu-getopt
 ```
 
 Installing OSX SDK's (optional if you want to build for older systems):
