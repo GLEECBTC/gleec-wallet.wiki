@@ -9,9 +9,29 @@
 
 ## Install Requirements
 
-### Install QT
+### Install Qt Windows
 
-Follow the [QT installation (5.15) instructions](https://www.qt.io/download).
+```powershell
+# Could also be pip3 depending of your python installation
+pip install aqtinstall
+python -m aqt install -O C:\/Qt 5.15.2 windows desktop win64_msvc2019_64 -b https://qt-mirror.dannhauer.de/ -m qtcharts qtwidgets debug_info qtwebview qtwebengine
+```
+
+### Install Qt Linux
+
+```bash
+# Could also be pip3 depending of your python installation
+pip install aqtinstall
+python3 -m aqt install -O $HOME/Qt 5.15.2 linux desktop -b https://qt-mirror.dannhauer.de/ -m qtcharts qtwidgets debug_info qtwebengine qtwebview
+```
+
+### Install Qt MacOS
+
+```
+# Could also be pip3 depending of your python installation
+pip install aqtinstall
+python3 -m aqt install -O $HOME/Qt 5.15.2 mac desktop -b https://qt-mirror.dannhauer.de/ -m qtcharts qtwidgets debug_info qtwebview qtwebengine
+```
 
 #### Install Windows requirements
 
