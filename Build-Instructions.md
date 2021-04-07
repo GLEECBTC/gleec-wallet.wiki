@@ -179,7 +179,7 @@ cd vcpkg-repo
 
 ### Instructions
 
-In your Favorite shell command prompt (Powershell/Zsh/Bash), from within the `root` folder, type:
+In your shell command prompt (Powershell/Zsh/Bash), from within the `root` folder, type:
 
 ```bash
 mkdir build
