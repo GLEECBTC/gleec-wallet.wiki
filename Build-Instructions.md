@@ -184,7 +184,7 @@ In your shell command prompt (Powershell/Zsh/Bash), from within the `root` folde
 ```bash
 mkdir build
 cd build
-cmake -DCMAKE_BUILD_TYPE=Release ../ # add -GNinja if you are on windows
+cmake -DCMAKE_BUILD_TYPE=Release ../ # add -GNinja if you are on windows or if you want to use the ninja build system.
 cmake --build . --config Release --target atomicdex-desktop
 ```
 
