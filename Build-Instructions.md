@@ -179,7 +179,7 @@ cd vcpkg-repo
 
 ### Instructions
 
-In your Powershell command prompt, from within the `ci_tools_atomic_dex` folder, type:
+In your Favorite shell command prompt (Powershell/Zsh/Bash), from within the `root` folder, type:
 
 ```bash
 mkdir build
