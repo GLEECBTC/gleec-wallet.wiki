@@ -33,35 +33,44 @@ pip install aqtinstall
 python3 -m aqt install -O $HOME/Qt 5.15.2 mac desktop -b https://qt-mirror.dannhauer.de/ -m qtcharts qtwidgets debug_info qtwebview qtwebengine
 ```
 
-#### Install Windows requirements
+### Install Windows requirements
 
 In your powershell (as admin) execute: 
 
 ```
 Set-ExecutionPolicy RemoteSigned -scope CurrentUser
 Invoke-Expression (New-Object System.Net.WebClient).DownloadString('https://get.scoop.sh')
-
-scoop install nim --global
 scoop install llvm --global
 scoop install ninja --global
-scoop install cmake --global
+scoop install cmake@3.18.4 --global
 scoop install git --global
+scoop install 7zip  --global
 ```
 
 - Next, add a `QT_INSTALL_CMAKE_PATH` environment variable pointing to the msvc_2019x64 location
 
 e.g.: `$Env:QT_INSTALL_CMAKE_PATH = "C:\Qt\5.15.0\msvc2019_64"`
 
-Persistent:
-`[Environment]::SetEnvironmentVariable
-     ("QT_INSTALL_CMAKE_PATH", "C:\Qt\5.15.0\msvc2019_64", [System.EnvironmentVariableTarget]::Machine)`
+- Then, also add a `QT_ROOT` environment variable pointing to the Qt root folder location
+
+e.g.: `$Env:QT_ROOT = "C:\Qt"`
+
+We advice to set it permanently through the environment variable manager on windows.
 
 ### Install macOS requirements
 
 Ensure you have [brew](https://brew.sh) and the macOS [command line tools](https://developer.apple.com/downloads) installed.
 
-```shell
-brew install nim cmake ninja git gcc autoconf automake libtool
+```bash
+brew installautoconf \
+            automake \
+            libtool \
+            pkgconfig \
+            wget \
+            ninja \
+            gnu-sed \
+            coreutils \
+            gnu-getopt
 ```
 
 Installing OSX SDK's (optional if you want to build for older systems):
@@ -87,33 +96,55 @@ Add the following environment variables to your `~/.bashrc` or `~/.zshrc` profil
 e.g.:
 
 ```bash
-export QT_INSTALL_CMAKE_PATH=/Users/SatoshiNakamoto/Qt/5.15.0/clang_64/lib/cmake
-export QT_ROOT=/Users/SatoshiNakamoto/Qt/5.15.0
+export QT_INSTALL_CMAKE_PATH=/Users/SatoshiNakamoto/Qt/5.15.2/clang_64/lib/cmake
+export QT_ROOT=/Users/SatoshiNakamoto/Qt/5.15.2
 ```
 
 ### Install Linux dependencies
 
 In your terminal (shell,...) execute:
 
-```shell
-sudo apt-get install -y ninja-build cmake git gcc-9 g++-9
-
-curl https://nim-lang.org/choosenim/init.sh -sSf | sh
+```bash
+sudo apt-get install build-essential \
+                    libgl1-mesa-dev \
+                    ninja-build \
+                    curl \
+                    wget \
+                    zstd \
+                    software-properties-common \
+                    lsb-release \
+                    libpulse-dev \
+                    libtool \
+                    autoconf \
+                    unzip \
+                    libssl-dev \
+                    libxkbcommon-x11-0 \
+                    libxcb-icccm4 \
+                    libxcb-image0 \
+                    libxcb1-dev \
+                    libxcb-keysyms1-dev \
+                    libxcb-render-util0-dev \
+                    libxcb-xinerama0 \
+                    libgstreamer-plugins-base1.0-dev \
+                    git -y
 
 # get llvm
 wget https://apt.llvm.org/llvm.sh
 chmod +x llvm.sh
-sudo ./llvm.sh 10
+sudo ./llvm.sh 12
 
 # set clang version
-sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-10 777
-sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-10 777
+sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-12 777
+sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-12 777
 sudo apt-get update
-sudo apt-get install libc++abi-10-dev libc++-10-dev -y
+sudo apt-get install libc++abi-12-dev libc++-12-dev -y
+
+# Add the following environment variables to your `~/.bashrc` or `~/.zshrc` profiles:
+
 export CXXFLAGS=-stdlib=libc++
 export LDFLAGS=-stdlib=libc++
-export CXX=clang++-10
-export CC=clang-10
+export CXX=clang++-12
+export CC=clang-12
 
 git clone https://github.com/KomodoPlatform/libwally-core.git
 cd libwally-core
@@ -132,23 +163,13 @@ export QT_INSTALL_CMAKE_PATH=~/Qt/5.15.0/gcc/lib/cmake
 export QT_ROOT=~/Qt/5.15.0
 ```
 
-## Set Nim official packages list to our fork packages list (optional)
-
-```
-nimble refresh https://raw.githubusercontent.com/KomodoPlatform/nim_kmd_package_list/master/packages.json
-cd ~/.nimble
-mv packages_commandline.json packages_official.json
-cd -
-```
-
-## Build AtomicDEX Desktop (With the CI Tools)
+## Build AtomicDEX Desktop 
 
 Please clone with submodules initialization: `git clone --recurse-submodules https://github.com/KomodoPlatform/atomicDEX-Desktop.git`
 
 Install vcpkg from within the `ci_tools_atomic_dex` folder:
 
-```
-nimble build
+```bash
 cd vcpkg-repo
 # Windows
 .\bootstrap-vcpkg.bat
@@ -156,58 +177,13 @@ cd vcpkg-repo
 ./bootstrap-vcpkg.sh
 ```
 
-Install vcpkg deps (replace AtomicDEX path, e.g. /home/username/atomicDEX-Desktop) 
+### Instructions
 
-`./vcpkg install --recurse @../../.github/workflows/osx_response_file.txt --overlay-ports=<PATH TO ATOMICDEX FOLDER>/ci_tools_atomic_dex/vcpkg-custom-ports/ports
-`
-### Windows
-
-In your x64 Visual Studio command prompt, from within the `ci_tools_atomic_dex` folder, type:
+In your Powershell command prompt, from within the `ci_tools_atomic_dex` folder, type:
 
 ```bash
-nimble build
-./ci_tools_atomic_dex.exe --install_dependencies
-cd ..
 mkdir build
 cd build
-cmake ../ #add -GNinja if you are on windows
+cmake -DCMAKE_BUILD_TYPE=Release ../ # add -GNinja if you are on windows
 cmake --build . --config Release --target atomicdex-desktop
-```
-
-### macOS & Linux
-
-In your command line, from within the `ci_tools_atomic_dex`, run:
-
-```bash
-nimble build
-./ci_tools_atomic_dex --install_dependencies
-cd ..
-mkdir build
-cd build
-cmake ../
-cmake --build . --config Release --target atomicdex-desktop
-```
-
-## Bundle AtomicDEX Desktop (With the CI tools)
-
-### Windows
-
-In your x64 Visual Studio command prompt, from within the `ci_tools_atomic_dex` folder, type:
-
-```
-nimble build
-ci_tools_atomic_dex.exe build release
-ci_tools_atomic_dex.exe bundle release
-ci_tools_atomic_dex.exe build debug
-ci_tools_atomic_dex.exe bundle debug
-```
-
-### OSX
-
-In your command line, from within the `ci_tools_atomic_dex`, run:
-
-```
-nimble build
-./ci_tools_atomic_dex bundle release
-./ci_tools_atomic_dex bundle debug
 ```
