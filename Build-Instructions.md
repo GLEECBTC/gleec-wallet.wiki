@@ -137,12 +137,14 @@ sudo ./llvm.sh 12
 sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-12 777
 sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-12 777
 sudo apt-get update
-sudo apt-get install libc++abi-12-dev libc++-12-dev -y
+# if you want to use libclang
+#sudo apt-get install libc++abi-12-dev libc++-12-dev -y
 
 # Add the following environment variables to your `~/.bashrc` or `~/.zshrc` profiles:
 
-export CXXFLAGS=-stdlib=libc++
-export LDFLAGS=-stdlib=libc++
+#if you want to use libclang
+#export CXXFLAGS=-stdlib=libc++
+#export LDFLAGS=-stdlib=libc++
 export CXX=clang++-12
 export CC=clang-12
 
