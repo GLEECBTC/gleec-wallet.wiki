@@ -181,7 +181,7 @@ cd vcpkg-repo
 
 ### Instructions
 
-In your shell command prompt (Powershell/Zsh/Bash), from within the `root` folder, type:
+In your shell command prompt (Powershell/Zsh/Bash), from within the `root` folder (e.g. ~/atomicDEX-Desktop), type:
 
 ```bash
 mkdir build
