@@ -57,6 +57,27 @@ e.g.: `$Env:QT_ROOT = "C:\Qt"`
 
 We advice to set it permanently through the environment variable manager on windows.
 
+Installing wally:
+```
+git clone -b v0.8.5 --recurse-submodules https://github.com/KomodoPlatform/libwally-core.git
+cd libwally-core
+$env:LIBWALLY_DIR=$pwd
+
+git submodule init
+git submodule sync --recursive
+git submodule update --init --recursive
+Get-ChildItem -Filter build -Recurse -ErrorAction SilentlyContinue
+
+"$env:LIBWALLY_DIR\tools\msvc\gen_ecmult_static_context.bat"
+copy src\ccan\ccan\str\hex\hex.c src\ccan\ccan\str\hex\hex_.c
+copy src\ccan\ccan\base64\base64.c src\ccan\ccan\base64\base64_.c
+cl /utf-8 /DUSE_ECMULT_STATIC_PRECOMPUTATION /DECMULT_WINDOW_SIZE=15 /DWALLY_CORE_BUILD /DHAVE_CONFIG_H /DSECP256K1_BUILD /I$env:LIBWALLY_DIR\src\wrap_js\windows_config /I$env:LIBWALLY_DIR /I$env:LIBWALLY_DIR\src /I$env:LIBWALLY_DIR\include /I$env:LIBWALLY_DIR\src\ccan /I$env:LIBWALLY_DIR\src\ccan\base64 /I$env:LIBWALLY_DIR\src\secp256k1 /Zi /LD src/aes.c src/anti_exfil.c src/base58.c src/base64.c src/bech32.c src/bip32.c src/bip38.c src/bip39.c src/blech32.c src/ecdh.c src/elements.c src/hex.c src/hmac.c src/internal.c src/mnemonic.c src/pbkdf2.c src/pullpush.c src/psbt.c src/script.c src/scrypt.c src/sign.c src/symmetric.c src/transaction.c src/wif.c src/wordlist.c src/ccan/ccan/crypto/ripemd160/ripemd160.c src/ccan/ccan/crypto/sha256/sha256.c src/ccan/ccan/crypto/sha512/sha512.c src/ccan/ccan/base64/base64_.c src\ccan\ccan\str\hex\hex_.c src/secp256k1/src/secp256k1.c src/secp256k1/src/precomputed_ecmult_gen.c src/secp256k1/src/precomputed_ecmult.c /Fewally.dll
+
+# After cloning atomicDEX-Desktop, copy the wally.dll file
+Copy-Item "$env:LIBWALLY_DIR\wally.dll" -Destination "atomicDEX-Desktop\wally\wally.dll" -force
+```
+
+
 ### Install macOS requirements
 
 Ensure you have [brew](https://brew.sh) and the macOS [command line tools](https://developer.apple.com/downloads) installed.
