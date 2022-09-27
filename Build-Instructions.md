@@ -105,7 +105,7 @@ cd atomicDEX-Desktop\ci_tools_atomic_dex\vcpkg-repo
 In your shell command prompt (Powershell/Zsh/Bash), from within the `root` folder (e.g. ~/atomicDEX-Desktop), type:
 
 ```bash
-cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn'tnot exist
+cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn't exist
 cmake -DCMAKE_BUILD_TYPE=Release ../    # add -GNinja if you want to use the ninja build system.
 cmake --build . --config Release --target atomicdex-desktop
 ```
@@ -115,7 +115,7 @@ cmake --build . --config Release --target atomicdex-desktop
 
 
 ```
-cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn'tnot exist
+cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn't exist
 cmake -DCMAKE_BUILD_TYPE=Release -GNinja ../
 ninja install
 ```
@@ -203,7 +203,7 @@ cd atomicDEX-Desktop\ci_tools_atomic_dex\vcpkg-repo
 In your shell command prompt (Powershell/Zsh/Bash), from within the `root` folder (e.g. ~/atomicDEX-Desktop), type:
 
 ```bash
-cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn'tnot exist
+cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn't exist
 cmake -DCMAKE_BUILD_TYPE=Release ../    # add -GNinja if you want to use the ninja build system.
 cmake --build . --config Release --target atomicdex-desktop
 ```
@@ -228,7 +228,7 @@ export APPLE_ID="satoshinakamoto@bitcoin.com"
 ```
 
 ```
-cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn'tnot exist
+cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn't exist
 cmake -DCMAKE_BUILD_TYPE=Release -GNinja ../
 ninja install
 ```
@@ -316,7 +316,7 @@ cd atomicDEX-Desktop\ci_tools_atomic_dex\vcpkg-repo
 In your shell command prompt (Powershell/Zsh/Bash), from within the `root` folder (e.g. ~/atomicDEX-Desktop), type:
 
 ```bash
-cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn'tnot exist
+cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn't exist
 cmake -DCMAKE_BUILD_TYPE=Release ../ -GNinja
 cmake --build . --config Release --target atomicdex-desktop
 ```
@@ -324,7 +324,7 @@ cmake --build . --config Release --target atomicdex-desktop
 ### Bundle AtomicDEX-Desktop (installer)
 
 ```
-cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn'tnot exist
+cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn't exist
 cmake -DCMAKE_BUILD_TYPE=Release -GNinja ../
 ninja install
 ```
