@@ -4,7 +4,7 @@
 ### Prerequisites
 
 - Clang C++ 17 compiler (clang-12 minimum)
-- CMake 3.18 minimum (https://cmake.org/download/) (https://cmake.org/install)
+- [CMake](https://cmake.org/install/) 3.18 minimum
 
 
 ### Clone AtomicDEX repository (with submodules)
@@ -30,7 +30,7 @@ export QT_INSTALL_CMAKE_PATH=~/Qt/5.15.2/gcc_64/lib/cmake
 export QT_ROOT=~/Qt/5.15.2
 ```
 
-Make sure Qt binaries are on the PATH, AE:
+Make sure Qt binaries are on the PATH. E.g.
 
 ```bash
 export PATH=$PATH:/home/username/Qt/version/arch/bin
@@ -91,7 +91,7 @@ git clone https://github.com/KomodoPlatform/libwally-core.git
 cd libwally-core
 ./tools/autogen.sh
 ./configure --disable-shared  # configure requires access to python binary on the PATH
-# either pass PYTHON_VERSION=3.X to the command or link your python3.X installation as /usr/bin/python
+# either pass PYTHON_VERSION=3.X to the build command or link your python3.X installation to /usr/bin/python
 sudo make -j2 install
 ```
 
@@ -135,7 +135,7 @@ ninja install
 
 - Clang C++ 17 compiler (clang-12 minimum)
     - on macOS Catalina/BigSur, Apple Clang 12.0 is picked by default 
-- CMake 3.18 minimum (https://cmake.org/download/)
+- [CMake](https://cmake.org/install/) 3.18 minimum
 - [brew](https://brew.sh)
 - macOS [command line tools](https://developer.apple.com/downloads)
 
@@ -249,7 +249,7 @@ ninja install
 ### Prerequisites
 
 - Visual Studio 2019 with [Desktop development with C++](https://docs.microsoft.com/en-gb/cpp/build/vscpp-step-0-installation?view=vs-2019).
-- CMake 3.18 minimum (https://cmake.org/download/)
+- [CMake](https://cmake.org/install/) 3.18 minimum
 
 
 ### Clone AtomicDEX repository (with submodules)
@@ -297,7 +297,7 @@ We advice to set it permanently through the environment variable manager on wind
 
 ### Install Libwally
 
-Libwally build requires tools only available in Dev powershell version, if unsure, execute following steps in powershell started from inside of VisualStudio:
+Libwally build requires tools only available in Development powershell environment. If unsure, start powershell from inside VisualStudio to execute following steps:
 
 ```
 git clone -b v0.8.5 --recurse-submodules https://github.com/KomodoPlatform/libwally-core.git
