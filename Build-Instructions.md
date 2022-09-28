@@ -4,7 +4,7 @@
 ### Prerequisites
 
 - Clang C++ 17 compiler (clang-12 minimum)
-- CMake 3.18 minimum (https://cmake.org/download/)
+- CMake 3.18 minimum (https://cmake.org/download/) (https://cmake.org/install)
 
 
 ### Clone AtomicDEX repository (with submodules)
@@ -17,7 +17,7 @@
 ```bash
 # Could also be pip3 depending of your python installation
 pip install aqtinstall
-python3 -m aqt install -O $HOME/Qt 5.15.2 linux desktop -b https://qt-mirror.dannhauer.de/ -m qtcharts debug_info qtwebengine
+python3 -m aqt install-qt linux desktop 5.15.2 -O $HOME/Qt -b https://qt-mirror.dannhauer.de/ -m qtcharts debug_info qtwebengine
 ```
 
 Add the following environment variables to your `~/.bashrc` or `~/.zshrc` profiles:
@@ -26,10 +26,15 @@ Add the following environment variables to your `~/.bashrc` or `~/.zshrc` profil
 
 e.g.:
 ```bash
-export QT_INSTALL_CMAKE_PATH=~/Qt/5.15.0/gcc/lib/cmake
-export QT_ROOT=~/Qt/5.15.0
+export QT_INSTALL_CMAKE_PATH=~/Qt/5.15.2/gcc_64/lib/cmake
+export QT_ROOT=~/Qt/5.15.2
 ```
 
+Make sure Qt binaries are on the PATH, AE:
+
+```bash
+export PATH=$PATH:/home/username/Qt/version/arch/bin
+```
 
 ### Install Linux dependencies
 
@@ -85,7 +90,8 @@ export CC=clang-12
 git clone https://github.com/KomodoPlatform/libwally-core.git
 cd libwally-core
 ./tools/autogen.sh
-./configure --disable-shared
+./configure --disable-shared  # configure requires access to python binary on the PATH
+# either pass PYTHON_VERSION=3.X to the command or link your python3.X installation as /usr/bin/python
 sudo make -j2 install
 ```
 
@@ -144,7 +150,7 @@ ninja install
 ```bash
 # Could also be pip3 depending of your python installation
 pip install aqtinstall
-python3 -m aqt install -O $HOME/Qt 5.15.2 mac desktop -b https://qt-mirror.dannhauer.de/ -m qtcharts debug_info qtwebengine
+python3 -m aqt install-qt mac desktop 5.15.2 clang_64 -O $HOME/Qt -b https://qt-mirror.dannhauer.de/ -m qtcharts debug_info qtwebengine
 ```
 
 Add the following environment variables to your `~/.bashrc` or `~/.zshrc` profile:
@@ -187,7 +193,7 @@ git clone https://github.com/phracker/MacOSX-SDKs.git ~/MacOSX-SDKs
 git clone https://github.com/KomodoPlatform/libwally-core.git
 cd libwally-core
 ./tools/autogen.sh
-./configure --disable-shared
+PYTHON_VERSION=3 ./configure --disable-shared    # configure requires you to pass python version to use instead of deprecated python2
 sudo make -j2 install
 ```
 
@@ -256,17 +262,21 @@ ninja install
 ```powershell
 # Could also be pip3 depending of your python installation
 python3.exe -m pip install aqtinstall
-python3.exe -m aqt install -O C:\/Qt 5.15.2 windows desktop win64_msvc2019_64 -b https://qt-mirror.dannhauer.de/ -m qtcharts debug_info qtwebengine
+python3.exe -m aqt install-qt windows desktop "5.15.2" win64_msvc2019_64 -O "C:\Qt" -m qtcharts debug_info qtwebengine  -b https://qt-mirror.dannhauer.de/
 ```
-
 
 ### Install Scoop requirements
 
-In your powershell (as admin) execute: 
+In your powershell execute: 
 
 ```
 Set-ExecutionPolicy RemoteSigned -scope CurrentUser
 Invoke-Expression (New-Object System.Net.WebClient).DownloadString('https://get.scoop.sh')
+```
+
+After scoop installation execute in powershell as Admin:
+
+```
 scoop install llvm --global
 scoop install ninja --global
 scoop install cmake --global
@@ -276,7 +286,7 @@ scoop install 7zip  --global
 
 - Next, add a `QT_INSTALL_CMAKE_PATH` environment variable pointing to the msvc_2019x64 location
 
-e.g.: `$Env:QT_INSTALL_CMAKE_PATH = "C:\Qt\5.15.0\msvc2019_64"`
+e.g.: `$Env:QT_INSTALL_CMAKE_PATH = "C:\Qt\5.15.2\msvc2019_64"`
 
 - Then, also add a `QT_ROOT` environment variable pointing to the Qt root folder location
 
@@ -286,6 +296,8 @@ We advice to set it permanently through the environment variable manager on wind
 
 
 ### Install Libwally
+
+Libwally build requires tools only available in Dev powershell version, if unsure, execute following steps in powershell started from inside of VisualStudio:
 
 ```
 git clone -b v0.8.5 --recurse-submodules https://github.com/KomodoPlatform/libwally-core.git
@@ -315,7 +327,7 @@ cd atomicDEX-Desktop\ci_tools_atomic_dex\vcpkg-repo
 
 ### Build AtomicDEX-Desktop (portable)
 
-In your shell command prompt (Powershell/Zsh/Bash), from within the `root` folder (e.g. ~/atomicDEX-Desktop), type:
+In your shell command prompt (Powershell/Zsh/Bash), from within the `root` folder (e.g. ~/atomicDEX-Desktop), started as Administrator, type:
 
 ```bash
 cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn't exist
