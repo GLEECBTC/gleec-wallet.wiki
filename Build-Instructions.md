@@ -117,6 +117,7 @@ cmake --build . --config Release --target atomicdex-desktop
 ```
 cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn't exist
 cmake -DCMAKE_BUILD_TYPE=Release -GNinja ../
+cmake --build . --config Release --target atomicdex-desktop
 ninja install
 ```
 
@@ -230,6 +231,7 @@ export APPLE_ID="satoshinakamoto@bitcoin.com"
 ```
 cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn't exist
 cmake -DCMAKE_BUILD_TYPE=Release -GNinja ../
+cmake --build . --config Release --target atomicdex-desktop
 ninja install
 ```
 
@@ -326,5 +328,6 @@ cmake --build . --config Release --target atomicdex-desktop
 ```
 cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn't exist
 cmake -DCMAKE_BUILD_TYPE=Release -GNinja ../
+cmake --build . --config Release --target atomicdex-desktop
 ninja install
 ```
