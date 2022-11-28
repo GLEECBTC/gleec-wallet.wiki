@@ -36,7 +36,7 @@ Make sure Qt binaries are on the PATH. E.g.
 export PATH=$PATH:/home/username/Qt/version/arch/bin
 ```
 
-### Install Linux dependencies
+### Install Linux dependencies (aptitude)
 
 ```bash
 sudo apt-get install build-essential \
@@ -81,6 +81,33 @@ sudo apt-get update
 #export LDFLAGS=-stdlib=libc++
 export CXX=clang++-12
 export CC=clang-12
+```
+
+### Install Linux dependencies (rpm)
+
+```bash
+sudo dnf update
+sudo dnf groupinstall "Development Tools" "Development Libraries"
+sudo dnf install  wget \
+                  curl \
+                  cmake \
+                  perl \
+                  calng12-devel \
+                  ninja-build \
+                  zstd \
+                  mesa-libGL-devel \
+                  redhat-lsb-core \
+                  libtool \
+                  autoconf \
+                  zip \
+                  unzip \
+                  openssl \
+                  openssl-devel \
+                  libxkbcommon-x11 \
+                  libxcb-* \
+                  gstreamer1-plugins-base-devel
+
+# Fresh versions of RedHat (7+) and Fedora (34+) come with clang15 and llvm15, no extra packages or configuration is required
 ```
 
 
