@@ -107,7 +107,7 @@ sudo dnf install  wget \
                   libxcb-* \
                   gstreamer1-plugins-base-devel
 
-# Fresh versions of RedHat (7+) and Fedora (34+) come with clang15 and llvm15, no extra packages or configuration is required
+# Fresh versions of RedHat (9+) and Fedora (34+) come with clang15 and llvm15, no extra packages or configuration is required
 ```
 
 
