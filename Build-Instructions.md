@@ -129,7 +129,7 @@ sudo make -j2 install
 Install vcpkg from within the `ci_tools_atomic_dex` folder:
 
 ```bash
-cd atomicDEX-Desktop\ci_tools_atomic_dex\vcpkg-repo
+cd atomicDEX-Desktop/ci_tools_atomic_dex/vcpkg-repo
 ./bootstrap-vcpkg.sh
 ```
 
