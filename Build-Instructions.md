@@ -8,7 +8,7 @@ _Note: These instructions may not be up to date. Please refer to the github acti
 - [CMake](https://cmake.org/install/) 3.18 minimum
 
 
-### Clone AtomicDEX repository (with submodules)
+### Clone Komodo Wallet Desktop repository (with submodules)
 
 `git clone --recurse-submodules https://github.com/KomodoPlatform/komodo-wallet-desktop.git`
 
@@ -130,29 +130,29 @@ sudo make -j2 install
 Install vcpkg from within the `ci_tools_atomic_dex` folder:
 
 ```bash
-cd atomicDEX-Desktop/ci_tools_atomic_dex/vcpkg-repo
+cd komodo-wallet-desktop/ci_tools_atomic_dex/vcpkg-repo
 ./bootstrap-vcpkg.sh
 ```
 
 
-### Build AtomicDEX-Desktop (portable)
+### Build komodo-wallet-desktop (portable)
 
-In your shell command prompt (Powershell/Zsh/Bash), from within the `root` folder (e.g. ~/atomicDEX-Desktop), type:
+In your shell command prompt (Powershell/Zsh/Bash), from within the `root` folder (e.g. ~/komodo-wallet-desktop), type:
 
 ```bash
-cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn't exist
+cd komodo-wallet-desktop\build              # create the 'build' folder if it doesn't exist
 cmake -DCMAKE_BUILD_TYPE=Release ../    # add -GNinja if you want to use the ninja build system.
-cmake --build . --config Release --target atomicdex-desktop
+cmake --build . --config Release --target komodo-wallet
 ```
 
 
-### Bundle AtomicDEX-Desktop (installer)
+### Bundle komodo-wallet-desktop (installer)
 
 
 ```
-cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn't exist
+cd komodo-wallet-desktop\build              # create the 'build' folder if it doesn't exist
 cmake -DCMAKE_BUILD_TYPE=Release -GNinja ../
-cmake --build . --config Release --target atomicdex-desktop
+cmake --build . --config Release --target komodo-wallet
 ninja install
 ```
 
@@ -171,7 +171,7 @@ ninja install
 
 ### Clone AtomicDEX repository (with submodules)
 
-`git clone --recurse-submodules https://github.com/KomodoPlatform/atomicDEX-Desktop.git`
+`git clone --recurse-submodules https://github.com/KomodoPlatform/komodo-wallet-desktop.git`
 
 
 ### Install Qt
@@ -230,21 +230,21 @@ sudo make -j2 install
 ### Bootstrap VCPKG modules
 
 ```bash
-cd atomicDEX-Desktop\ci_tools_atomic_dex\vcpkg-repo
+cd komodo-wallet-desktop\ci_tools_atomic_dex\vcpkg-repo
 ./bootstrap-vcpkg.sh
 ```
 
-### Build AtomicDEX-Desktop (portable)
+### Build komodo-wallet-desktop (portable)
 
-In your shell command prompt (Powershell/Zsh/Bash), from within the `root` folder (e.g. ~/atomicDEX-Desktop), type:
+In your shell command prompt (Powershell/Zsh/Bash), from within the `root` folder (e.g. ~/komodo-wallet-desktop), type:
 
 ```bash
-cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn't exist
+cd komodo-wallet-desktop\build              # create the 'build' folder if it doesn't exist
 cmake -DCMAKE_BUILD_TYPE=Release ../    # add -GNinja if you want to use the ninja build system.
-cmake --build . --config Release --target atomicdex-desktop
+cmake --build . --config Release --target komodo-wallet
 ```
 
-### Bundle AtomicDEX-Desktop (installer)
+### Bundle komodo-wallet-desktop (installer)
 
 
 On MacOS some extra variables in the environment are required to be able to bundle and sign the app:
@@ -264,9 +264,9 @@ export APPLE_ID="satoshinakamoto@bitcoin.com"
 ```
 
 ```
-cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn't exist
+cd komodo-wallet-desktop\build              # create the 'build' folder if it doesn't exist
 cmake -DCMAKE_BUILD_TYPE=Release -GNinja ../
-cmake --build . --config Release --target atomicdex-desktop
+cmake --build . --config Release --target komodo-wallet
 ninja install
 ```
 
@@ -283,7 +283,7 @@ ninja install
 
 ### Clone AtomicDEX repository (with submodules)
 
-`git clone --recurse-submodules https://github.com/KomodoPlatform/atomicDEX-Desktop.git`
+`git clone --recurse-submodules https://github.com/KomodoPlatform/komodo-wallet-desktop.git`
 
 
 ### Install Qt
@@ -343,32 +343,32 @@ copy src\ccan\ccan\str\hex\hex.c src\ccan\ccan\str\hex\hex_.c
 copy src\ccan\ccan\base64\base64.c src\ccan\ccan\base64\base64_.c
 cl /utf-8 /DUSE_ECMULT_STATIC_PRECOMPUTATION /DECMULT_WINDOW_SIZE=15 /DWALLY_CORE_BUILD /DHAVE_CONFIG_H /DSECP256K1_BUILD /I$env:LIBWALLY_DIR\src\wrap_js\windows_config /I$env:LIBWALLY_DIR /I$env:LIBWALLY_DIR\src /I$env:LIBWALLY_DIR\include /I$env:LIBWALLY_DIR\src\ccan /I$env:LIBWALLY_DIR\src\ccan\base64 /I$env:LIBWALLY_DIR\src\secp256k1 /Zi /LD src/aes.c src/anti_exfil.c src/base58.c src/base64.c src/bech32.c src/bip32.c src/bip38.c src/bip39.c src/blech32.c src/ecdh.c src/elements.c src/hex.c src/hmac.c src/internal.c src/mnemonic.c src/pbkdf2.c src/pullpush.c src/psbt.c src/script.c src/scrypt.c src/sign.c src/symmetric.c src/transaction.c src/wif.c src/wordlist.c src/ccan/ccan/crypto/ripemd160/ripemd160.c src/ccan/ccan/crypto/sha256/sha256.c src/ccan/ccan/crypto/sha512/sha512.c src/ccan/ccan/base64/base64_.c src\ccan\ccan\str\hex\hex_.c src/secp256k1/src/secp256k1.c src/secp256k1/src/precomputed_ecmult_gen.c src/secp256k1/src/precomputed_ecmult.c /Fewally.dll
 
-# After cloning atomicDEX-Desktop, copy the wally.dll file
-Copy-Item "$env:LIBWALLY_DIR\wally.dll" -Destination "atomicDEX-Desktop\wally\wally.dll" -force
+# After cloning komodo-wallet-desktop, copy the wally.dll file
+Copy-Item "$env:LIBWALLY_DIR\wally.dll" -Destination "komodo-wallet-desktop\wally\wally.dll" -force
 ```
 
 ### Bootstrap VCPKG modules
 
 ```bash
-cd atomicDEX-Desktop\ci_tools_atomic_dex\vcpkg-repo
+cd komodo-wallet-desktop\ci_tools_atomic_dex\vcpkg-repo
 .\bootstrap-vcpkg.bat
 ```
 
-### Build AtomicDEX-Desktop (portable)
+### Build komodo-wallet-desktop (portable)
 
-In your shell command prompt (Powershell/Zsh/Bash), from within the `root` folder (e.g. ~/atomicDEX-Desktop), started as Administrator, type:
+In your shell command prompt (Powershell/Zsh/Bash), from within the `root` folder (e.g. ~/komodo-wallet-desktop), started as Administrator, type:
 
 ```bash
-cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn't exist
+cd komodo-wallet-desktop\build              # create the 'build' folder if it doesn't exist
 cmake -DCMAKE_BUILD_TYPE=Release ../ -GNinja
-cmake --build . --config Release --target atomicdex-desktop
+cmake --build . --config Release --target komodo-wallet
 ```
 
-### Bundle AtomicDEX-Desktop (installer)
+### Bundle komodo-wallet-desktop (installer)
 
 ```
-cd atomicDEX-Desktop\build              # create the 'build' folder if it doesn't exist
+cd komodo-wallet-desktop\build              # create the 'build' folder if it doesn't exist
 cmake -DCMAKE_BUILD_TYPE=Release -GNinja ../
-cmake --build . --config Release --target atomicdex-desktop
+cmake --build . --config Release --target komodo-wallet
 ninja install
 ```
