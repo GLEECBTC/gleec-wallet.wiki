@@ -1,5 +1,6 @@
-# Building Atomicdex Desktop on Linux
+# Building Komodo Wallet Desktop on Linux
 
+_Note: These instructions may not be up to date. Please refer to the github actions workflows for more recent build requirements_
 
 ### Prerequisites
 
@@ -9,7 +10,7 @@
 
 ### Clone AtomicDEX repository (with submodules)
 
-`git clone --recurse-submodules https://github.com/KomodoPlatform/atomicDEX-Desktop.git`
+`git clone --recurse-submodules https://github.com/KomodoPlatform/komodo-wallet-desktop.git`
 
 
 ### Install Qt
